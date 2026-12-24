@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RANJANA ONLINE CAFE — डिजिटल सेवा व कॉलेज डायरेक्टरी</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --ink: #162032;
+      --muted: #5a677d;
+      --accent: #0f52ba;
+      --accent-soft: #e8f0fe;
+      --border: #dce3ee;
+      --ok: #137333;
+      --warn: #b06000;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    header {
+      background: linear-gradient(135deg, #0b2d6b, var(--accent));
+      color: #fff;
+      padding: 24px 16px;
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+    .brand { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: center; }
+    .brand h1 { margin: 0; font-size: 1.5rem; letter-spacing: 0.02em; }
+    .badge {
+      background: rgba(255,255,255,0.16);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+    }
+    nav {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    nav .wrap { display: flex; gap: 8px; padding: 10px 16px; overflow-x: auto; }
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    main { padding: 24px 0 48px; }
+    section { display: none; }
+    section.active { display: block; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+    }
+    .card h3 { margin: 0 0 6px; font-size: 1.05rem; }
+    .muted { color: var(--muted); font-size: 0.92rem; }
+    .search-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+    input, select, button.primary {
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 0.95rem;
+    }
+    input, select { background: #fff; color: var(--ink); }
+    button.primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+      cursor: pointer;
+      font-weight: 600;
+    }
+    a.link-btn {
+      display: inline-block;
+      margin-top: 10px;
+      text-decoration: none;
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .kpi strong { display: block; font-size: 1.5rem; color: var(--accent); }
+    table { width: 100%; border-collapse: collapse; background: var(--surface); border-radius: 12px; overflow: hidden; border: 1px solid var(--border); }
+    th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); font-size: 0.92rem; }
+    th { background: #f0f4fa; }
+    .pill { padding: 3px 8px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; }
+    .pill.ok { background: #e6f4ea; color: var(--ok); }
+    .pill.warn { background: #fef7e0; color: var(--warn); }
+    .note {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: #fff8e7;
+      border: 1px solid #f0d58c;
+      font-size: 0.88rem;
+      color: #5c4300;
+    }
+    footer { text-align: center; color: var(--muted); padding: 20px 16px; font-size: 0.88rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap brand">
+      <div>
+        <h1>RANJANA ONLINE CAFE</h1>
+        <div class="muted" style="color:#dce8ff;">ऑनलाइन फॉर्म • प्रिंट व लैमिनेशन • टिकट बुकिंग • सरकारी सेवा सहायता</div>
+      </div>
+      <div class="badge">कॉलेज डायरेक्टरी • पोर्टल • डेमो एडमिन</div>
+    </div>
+  </header>
+
+  <nav aria-label="मुख्य अनुभाग">
+    <div class="wrap">
+      <button class="tab-btn active" data-tab="portals">सरकारी पोर्टल</button>
+      <button class="tab-btn" data-tab="colleges">कॉलेज डायरेक्टरी</button>
+      <button class="tab-btn" data-tab="admin">डेमो एडमिन डैशबोर्ड</button>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <!-- सरकारी पोर्टल -->
+    <section id="portals" class="active">
+      <h2>महत्वपूर्ण सरकारी व सेवा पोर्टल</h2>
+      <div class="grid" id="portalGrid"></div>
+    </section>
+
+    <!-- कॉलेज डायरेक्टरी -->
+    <section id="colleges">
+      <h2>कॉलेज डायरेक्टरी</h2>
+      <div class="search-row">
+        <input id="collegeSearch" type="search" placeholder="कॉलेज या ज़िला खोजें..." style="flex:1; min-width:220px;" />
+        <select id="collegeType">
+          <option value="all">सभी प्रकार</option>
+          <option value="विश्वविद्यालय">विश्वविद्यालय</option>
+          <option value="डिग्री कॉलेज">डिग्री कॉलेज</option>
+          <option value="तकनीकी / पॉलिटेक्निक">तकनीकी / पॉलिटेक्निक</option>
+        </select>
+      </div>
+      <div class="grid" id="collegeGrid"></div>
+    </section>
+
+    <!-- डेमो एडमिन डैशबोर्ड -->
+    <section id="admin">
+      <h2>डेमो एडमिन डैशबोर्ड</h2>
+      <div class="kpis">
+        <div class="kpi"><span class="muted">कुल डेमो आवेदन</span><strong id="kpiTotal">0</strong></div>
+        <div class="kpi"><span class="muted">लंबित</span><strong id="kpiPending">0</strong></div>
+        <div class="kpi"><span class="muted">पूर्ण</span><strong id="kpiDone">0</strong></div>
+      </div>
+
+      <form id="entryForm" class="card" style="margin-bottom:16px;">
+        <h3 style="margin-bottom:10px;">नया डेमो रिकॉर्ड जोड़ें</h3>
+        <div class="search-row" style="margin-bottom:0;">
+          <input id="clientName" type="text" placeholder="ग्राहक का नाम" required />
+          <input id="serviceName" type="text" placeholder="सेवा (जैसे RTPS आय, PAN)" required />
+          <select id="serviceStatus">
+            <option value="लंबित">लंबित</option>
+            <option value="पूर्ण">पूर्ण</option>
+          </select>
+          <button class="primary" type="submit">जोड़ें</button>
+        </div>
+      </form>
+
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>ग्राहक</th>
+              <th>सेवा</th>
+              <th>स्थिति</th>
+              <th>कार्रवाई</th>
+            </tr>
+          </thead>
+          <tbody id="adminTableBody"></tbody>
+        </table>
+      </div>
+
+      <div class="note">
+        <strong>नोट:</strong> यह केवल ब्राउज़र के <code>localStorage</code> पर चलने वाला डेमो डैशबोर्ड है—इसमें संवेदनशील व्यक्तिगत डेटा या पासवर्ड न सहेजें।
+      </div>
+    </section>
+  </main>
+
+  <footer>RANJANA ONLINE CAFE • सिंगल-फ़ाइल index.html टेम्पलेट</footer>
+
+  <script>
+    const PORTALS = [
+      { title: "RTPS / ServicePlus बिहार", desc: "जाति, आय, निवास व अन्य प्रमाण पत्र सेवाएँ", url: "https://serviceonline.bihar.gov.in/" },
+      { title: "DigiLocker", desc: "डिजिटल दस्तावेज़ व प्रमाण पत्र सत्यापन", url: "https://www.digilocker.gov.in/" },
+      { title: "IRCTC", desc: "रेल टिकट व यात्री बुकिंग पोर्टल", url: "https://www.irctc.co.in/" },
+      { title: "Passport Seva", desc: "पासपोर्ट आवेदन व अपॉइंटमेंट", url: "https://www.passportindia.gov.in/" }
+    ];
+
+    const COLLEGES = [
+      { name: "मगध विश्वविद्यालय (संदर्भ)", district: "गया", type: "विश्वविद्यालय", note: "प्रवेश व परीक्षा सूचनाएँ" },
+      { name: "पाटलिपुत्र विश्वविद्यालय (संदर्भ)", district: "पटना", type: "विश्वविद्यालय", note: "यूजी/पीजी पोर्टल संदर्भ" },
+      { name: "ज़िला राजकीय डिग्री कॉलेज (उदाहरण)", district: "नवादा", type: "डिग्री कॉलेज", note: "दस्तावेज़ व फॉर्म सहायता" },
+      { name: "राजकीय पॉलिटेक्निक (उदाहरण)", district: "बिहार", type: "तकनीकी / पॉलिटेक्निक", note: "काउंसलिंग व छात्रवृत्ति लिंक" }
+    ];
+
+    // टैब स्विचिंग
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll("section").forEach((s) => s.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    // पोर्टल रेंडर
+    const portalGrid = document.getElementById("portalGrid");
+    PORTALS.forEach((p) => {
+      const card = document.createElement("div");
+      card.className = "card";
+      card.innerHTML = `<h3>${p.title}</h3><p class="muted">${p.desc}</p><a class="link-btn" href="${p.url}" target="_blank" rel="noopener noreferrer">पोर्टल खोलें</a>`;
+      portalGrid.appendChild(card);
+    });
+
+    // कॉलेज फ़िल्टर व रेंडर
+    const collegeGrid = document.getElementById("collegeGrid");
+    const collegeSearch = document.getElementById("collegeSearch");
+    const collegeType = document.getElementById("collegeType");
+
+    function renderColleges() {
+      const q = collegeSearch.value.trim().toLowerCase();
+      const t = collegeType.value;
+      const filtered = COLLEGES.filter((c) => {
+        const matchesType = t === "all" || c.type === t;
+        const matchesText = !q || c.name.toLowerCase().includes(q) || c.district.toLowerCase().includes(q);
+        return matchesType && matchesText;
+      });
+      collegeGrid.innerHTML = filtered.length
+        ? filtered.map((c) => `
+            <div class="card">
+              <h3>${c.name}</h3>
+              <div class="muted">${c.type} • ज़िला: ${c.district}</div>
+              <p style="margin:8px 0 0;">${c.note}</p>
+            </div>
+          `).join("")
+        : `<div class="card"><p class="muted">कोई कॉलेज नहीं मिला।</p></div>`;
+    }
+    collegeSearch.addEventListener("input", renderColleges);
+    collegeType.addEventListener("change", renderColleges);
+    renderColleges();
+
+    // डेमो एडमिन (localStorage)
+    const STORAGE_KEY = "ranjana_cafe_demo_records_v1";
+    const defaultRecords = [
+      { id: 1, client: "डेमो ग्राहक 1", service: "RTPS निवास प्रमाण पत्र", status: "पूर्ण" },
+      { id: 2, client: "डेमो ग्राहक 2", service: "PAN आवेदन प्रिंट", status: "लंबित" }
+    ];
+
+    function loadRecords() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : defaultRecords;
+      } catch {
+        return defaultRecords;
+      }
+    }
+
+    function saveRecords(records) {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(records)); } catch {}
+    }
+
+    let records = loadRecords();
+    const tbody = document.getElementById("adminTableBody");
+
+    function renderAdmin() {
+      tbody.innerHTML = records.map((r) => `
+        <tr>
+          <td>${escapeHtml(r.client)}</td>
+          <td>${escapeHtml(r.service)}</td>
+          <td><span class="pill ${r.status === "पूर्ण" ? "ok" : "warn"}">${r.status}</span></td>
+          <td>
+            <button type="button" onclick="toggleStatus(${r.id})">स्थिति बदलें</button>
+            <button type="button" onclick="removeRecord(${r.id})">हटाएँ</button>
+          </td>
+        </tr>
+      `).join("");
+      document.getElementById("kpiTotal").textContent = records.length;
+      document.getElementById("kpiPending").textContent = records.filter((r) => r.status !== "पूर्ण").length;
+      document.getElementById("kpiDone").textContent = records.filter((r) => r.status === "पूर्ण").length;
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+
+    window.toggleStatus = function(id) {
+      records = records.map((r) => r.id === id ? { ...r, status: r.status === "पूर्ण" ? "लंबित" : "पूर्ण" } : r);
+      saveRecords(records);
+      renderAdmin();
+    };
+
+    window.removeRecord = function(id) {
+      records = records.filter((r) => r.id !== id);
+      saveRecords(records);
+      renderAdmin();
+    };
+
+    document.getElementById("entryForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const client = document.getElementById("clientName").value.trim();
+      const service = document.getElementById("serviceName").value.trim();
+      const status = document.getElementById("serviceStatus").value;
+      if (!client || !service) return;
+      records.unshift({ id: Date.now(), client, service, status });
+      saveRecords(records);
+      e.target.reset();
+      renderAdmin();
+    });
+
+    renderAdmin();
+  </script>
+</body>
+</html>
